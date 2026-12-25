@@ -1,0 +1,10 @@
+# Example requirements for the virtual radar. The numbers are my own.
+RNG-001: {text: "Distance error at most 0.10 m on average (RMS), up to 200 m and at any speed", metric: range_rms_m, limit: 0.10}
+RNG-002: {text: "Two cars 2 m behind each other are seen as two", metric: separated_share, least: 0.95}
+SPD-001: {text: "Speed error at most 0.10 m/s on average (RMS)", metric: speed_rms_ms, limit: 0.10}
+ANG-001: {text: "Angle error at most 0.5 degrees on average (RMS), up to 30 degrees to the side", metric: angle_rms_deg, limit: 0.5}
+DET-001: {text: "A car in 200 m is found in at least 85 percent of measurements", metric: found_car_200m, least: 0.85}
+DET-002: {text: "A person in 80 m is found in at least 80 percent of measurements", metric: found_person_80m, least: 0.80}
+DET-003: {text: "A person 6 m behind a truck is found in at least 90 percent of measurements", metric: found_behind_truck, least: 0.90}
+FAL-001: {text: "An empty road gives at most 2 false targets in 100 measurements", metric: false_in_100, limit: 2.0}
+FAL-002: {text: "A single truck gives no ghost targets, at most 2 in 100 measurements", metric: ghosts_in_100, limit: 2.0}

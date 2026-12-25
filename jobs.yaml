@@ -1,0 +1,24 @@
+# The test jobs. "python -m pipeline check" finds mistakes in this file before a night is lost.
+# plan: commit = after each change, nightly = every night
+# needs: jobs that must be green first. bench: this job needs the radar bench for itself.
+settings:
+  nightly: "H 1 * * 1-5"      # Jenkins format: at night after 1 o'clock, Monday to Friday
+  benches: 1                  # how many radar benches there are
+jobs:
+  unit:
+    plan: commit
+    tests: tests/unit
+    timeout: 5m
+  accuracy:
+    plan: commit
+    needs: [unit]
+    tests: tests/device/test_accuracy.py
+    bench: true
+    timeout: 10m
+  detection:
+    plan: nightly
+    needs: [unit]
+    tests: tests/device/test_detection.py
+    bench: true
+    timeout: 20m
+    repeat: 1                 # one more try if red. Green after red is reported as unstable and never as good
